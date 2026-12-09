@@ -16,7 +16,7 @@ Die Geschichte folgt einer Heldenreise: Ruf des Abenteuers, Weigerung, Rückkehr
 
 ### Gestaltung
 
-Clean und modern, zwischen On und Nike, im Stil von Spotify Wrapped: füllende Farbflächen, riesige Zahlen in kondensierter Schrift (Barlow Condensed), ruhige Texte (Inter), runde Karten.
+Clean und modern irgendwo zwischen meinen Lieblingssportmarken: füllende Farbflächen, riesige Zahlen in kondensierter Schrift (Barlow Condensed), ruhige Texte (Inter), runde Karten.
 
 Die **Farben folgen den Schuhen des Jahres**. Wer scrollt, sieht den Schuhwechsel an der Farbwelt:
 
@@ -107,27 +107,29 @@ Die Seite benutzt relative Pfade (`base: './'`), funktioniert also in jedem Unte
 
 ## Projektaufbau
 
-```
-├── index.html
-├── public/
-│   ├── data.json          # 100 Läufe mit gekürzten Routen (aus Strava)
-│   ├── health.json        # aggregierte Apple-Health-Werte
-│   └── shoes/             # Fotos der vier Schuhpaare
-├── scripts/
-│   ├── extract.py         # Strava-Export → public/data.json
-│   ├── health.py          # Apple-Health-CSVs → public/health.json
-│   └── requirements.txt   # pandas, fitparse
-└── src/
-    ├── main.js            # lädt Daten, startet die App
-    ├── App.svelte         # baut alle Kennzahlen, rendert die 20 Screens
-    ├── app.css            # Design-System: Themes je Schuhphase, Typografie, Karten
-    ├── lib/
-    │   ├── story.js       # alle Berechnungen aus den Rohdaten
-    │   ├── era.js         # Schuhphasen: Farben, Zuordnung der Screens
-    │   ├── util.js        # Formatierung (Deutsch), Geometrie
-    │   └── …              # Bausteine: Screen, Nav, Odo, Route, RouteScrub,
-    │                      #   Tapper, Shelf, Cover, Count, Bars, Trip, Tip
-    └── screens/           # S01Intro … S20Finale, ein Screen pro Kapitel
+
+```text
+├── README.md              # Projektdokumentation
+├── Storyboard/            # Konzeption und visuelle Planung
+├── V1/                    # Erster Entwicklungsstand
+├── V2 /                   # Zweiter Entwicklungsstand
+├── V3/                    # Dritter Entwicklungsstand
+├── V4/                    # Vierter Entwicklungsstand
+└── Final/                 # Finale Version der Anwendung
+    ├── index.html         # HTML-Einstiegspunkt
+    ├── package.json       # Abhängigkeiten und npm-Befehle
+    ├── public/
+    │   ├── data.json      # Aufbereitete Strava-Laufdaten
+    │   ├── health.json    # Aggregierte Apple-Health-Daten
+    │   └── shoes/         # Fotos der vier Schuhpaare
+    ├── scripts/           # Python-Skripte zur Datenaufbereitung
+    └── src/
+        ├── main.js        # Einstiegspunkt der Anwendung
+        ├── App.svelte     # Zentrale Anwendungsstruktur
+        ├── app.css        # Design-System, Layout und Typografie
+        ├── lib/           # UI-Komponenten, Datenberechnungen,
+        │                  # Schuhphasen und Interaktionslogik
+        └── screens/       # 20 interaktive Kapitel (S01–S20)
 ```
 
 Schriften werden lokal über `@fontsource` eingebunden. Die Seite fragt keine externen Dienste an.
@@ -177,18 +179,6 @@ Das Design-Diary mit den einzelnen Entscheidungen wird separat abgegeben.
 ### Hinweis zur Nutzung von KI
 
 Die Aufgabe weist darauf hin, dass KI optional ist. Für dieses Projekt wurden Code, Texte und Gestaltungsvorschläge mit Unterstützung von Claude (Anthropic) erarbeitet. Idee, Daten, Storyboard, Auswahl der Schuhe und alle Gestaltungsentscheidungen kamen vom Autor. Alle Zahlen wurden gegen die Rohdaten geprüft.
-
----
-
-## Bewertungskriterien
-
-| Kriterium | Umsetzung |
-|---|---|
-| Visual quality | Wrapped-Look, Schuhfarben als Dramaturgie, durchgängiges Design-System |
-| Implementation quality | Svelte 5 (Runes), Datenpipeline in Python, alle Kennzahlen im Browser berechnet, barrierearm (Tastatur, reduzierte Bewegung) |
-| Creativity & novelty | Farbwelt folgt den Schuhen, Heldenreise als Erzählung, Schritt-Duell, Poster-Generator |
-| Storytelling | 20 Screens in acht Kapiteln, ehrlich erzählte Pausen und Rückschläge |
-| Data analysis & insights | Strava und Apple Health verbunden, Vergleiche, Phasenauswertung mit Einordnung |
 
 ---
 
