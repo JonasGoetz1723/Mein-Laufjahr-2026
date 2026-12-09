@@ -1,0 +1,24 @@
+{
+  "name": "strava-wrapped-2026",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mein Online-Leben 2026: eine Wrapped-Story aus meinem Strava-Export (Svelte 5 + Vite).",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "svelte": "^5.60.2",
+    "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "@fontsource/bangers": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/comic-neue": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1"
+  }
+}
