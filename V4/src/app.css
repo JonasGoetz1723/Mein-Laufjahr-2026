@@ -1,0 +1,138 @@
+/* Mein Laufjahr 2026 · V4 · Comic-Heldenreise
+   Gestaltung: Superhelden-Comics der alten Schule. Jeder Screen ist eine Comicseite mit Panel-Rahmen,
+   Rasterpunkten (Ben-Day), Sprechblasen, Erzählerkästen und Lautmalerei. Vierfarbdruck-Palette. */
+:root{
+  --head:"Bangers","Impact","Arial Narrow",sans-serif;
+  --body:"Comic Neue","Comic Sans MS","Chalkboard SE",system-ui,sans-serif;
+  --mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ink:#14110f;--paper:#FFF3D1;--red:#E8202A;--yel:#FFD400;--blu:#2478D4;--cyan:#29B6E8;--pink:#F0508C;
+  --strava:#E8202A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{margin:0;background:var(--ink);color:var(--paper);font:700 18px/1.45 var(--body);-webkit-font-smoothing:antialiased}
+body.tusche{filter:grayscale(1) contrast(1.35)}
+
+/* ---------- Farbwelten (Vierfarbdruck) ---------- */
+.th-dark{--bg:#1b1a55;--fg:#FFF3D1;--mut:#d3ceff;--acc:#FFD400;--hl:#FFD400;--hdc:#FFD400;--dot:rgba(255,255,255,.16);--card:rgba(20,17,15,.07);--line:rgba(255,243,209,.4)}
+.th-grey{--bg:#b7bac6;--fg:#14110f;--mut:#383b4c;--acc:#3c3f7a;--hl:#fff;--hdc:#fff;--dot:rgba(20,17,15,.2);--card:rgba(20,17,15,.07);--line:rgba(20,17,15,.4)}
+.th-orange{--bg:#F2552C;--fg:#14110f;--mut:#3b0d00;--acc:#FFD400;--hl:#FFD400;--hdc:#fff;--dot:rgba(20,17,15,.22);--card:rgba(20,17,15,.07);--line:rgba(20,17,15,.4)}
+.th-cream{--bg:#FFF3D1;--fg:#14110f;--mut:#54463a;--acc:#E8202A;--hl:#E8202A;--hdc:#E8202A;--dot:rgba(232,32,42,.2);--card:rgba(20,17,15,.07);--line:rgba(20,17,15,.4)}
+.th-yellow{--bg:#FFD400;--fg:#14110f;--mut:#4d3a00;--acc:#E8202A;--hl:#E8202A;--hdc:#fff;--dot:rgba(232,32,42,.28);--card:rgba(20,17,15,.07);--line:rgba(20,17,15,.4)}
+.th-warm{--bg:#FF9E2C;--fg:#14110f;--mut:#4a2400;--acc:#E8202A;--hl:#FFF3D1;--hdc:#fff;--dot:rgba(232,32,42,.25);--card:rgba(20,17,15,.07);--line:rgba(20,17,15,.4)}
+.th-peak{--bg:#150c18;--fg:#FFF3D1;--mut:#d9c9c9;--acc:#E8202A;--hl:#FFD400;--hdc:#FFD400;--dot:rgba(255,212,0,.16);--card:rgba(20,17,15,.07);--line:rgba(255,243,209,.4);
+  background:repeating-conic-gradient(from 0deg at 78% 30%,#150c18 0 6deg,#3a0f1b 6deg 12deg)}
+.th-cool{--bg:#2478D4;--fg:#fff;--mut:#dcebff;--acc:#FFD400;--hl:#FFD400;--hdc:#FFF3D1;--dot:rgba(255,255,255,.2);--card:rgba(20,17,15,.07);--line:rgba(255,255,255,.45)}
+/* Kästen sind immer Papier mit Tinte, egal in welcher Farbwelt */
+.card,.kv>div,.cap,.bubble{--fg:var(--ink);--mut:#54463a;--hl:#D6212B;--acc:#D6212B;--line:rgba(20,17,15,.35);--card:rgba(20,17,15,.07);--btn:var(--yel);--btnfg:var(--ink);color:var(--ink)}
+
+/* ---------- Comicseite ---------- */
+.scr{position:relative;overflow:hidden;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;
+  padding-block:14vh 10vh;background-color:var(--bg);color:var(--fg);border-bottom:8px solid var(--ink);
+  padding-left:max(30px,env(safe-area-inset-left,0px),calc((100vw - 900px)/2));
+  padding-right:max(34px,env(safe-area-inset-right,0px),calc((100vw - 900px)/2))}
+.scr::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle,var(--dot) 30%,transparent 32%) 0 0/15px 15px;
+  -webkit-mask-image:radial-gradient(ellipse at 100% 0,#000 0,transparent 62%),radial-gradient(ellipse at 0 100%,#000 0,transparent 44%);
+  mask-image:radial-gradient(ellipse at 100% 0,#000 0,transparent 62%),radial-gradient(ellipse at 0 100%,#000 0,transparent 44%)}
+.scr::after{content:"";position:absolute;inset:10px;border:5px solid var(--ink);pointer-events:none;z-index:5}
+.scr>*{position:relative;z-index:1;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:1.2rem}
+.k{display:inline-block;background:var(--yel);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
+  font:400 1.05rem/1.15 var(--head);letter-spacing:.07em;text-transform:uppercase;padding:.4em .8em;transform:rotate(-1.2deg)}
+.sn{font:400 1rem var(--head);letter-spacing:.08em;color:var(--fg);background:var(--paper);color:var(--ink);border:3px solid var(--ink);padding:.15em .5em;white-space:nowrap;transform:rotate(1.5deg)}
+.mono{font-family:var(--mono)}
+.hd{font:400 clamp(2.9rem,12vw,8rem)/.95 var(--head);letter-spacing:.02em;text-transform:uppercase;margin:0 0 .3em;text-wrap:balance;
+  color:var(--hdc);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink);transform:rotate(-1.4deg);transform-origin:left}
+.hd.m{font-size:clamp(2.4rem,9.5vw,5.2rem);text-shadow:4px 4px 0 var(--ink)}
+.sub{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:26px;padding:.7em 1.1em;position:relative;box-shadow:5px 5px 0 var(--ink);font-size:1.15rem;max-width:46ch;margin:.7em 0 1.1em}
+.sub::before,.sub::after{content:"";position:absolute;left:34px;bottom:-24px;border:12px solid transparent;border-top:14px solid var(--ink);border-bottom:0}
+.sub::after{bottom:-17px;border-top-color:#fff;left:36px;border-width:10px 10px 0}
+p{max-width:62ch;margin:.7em 0}
+.scr>p:not(.sub):not(.note):not(.mono):not(.hd):not(.big):not(.bubble){background:var(--paper);color:var(--ink);--hl:#D6212B;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:.55em .9em;font-size:1.02rem}
+.mut{color:var(--mut)}
+.note{font-size:.88rem;color:var(--mut);max-width:64ch;font-weight:700}
+b,strong{font-weight:700}
+.hl{color:var(--hl)}
+.big{font:400 clamp(4rem,19vw,11rem)/.85 var(--head);letter-spacing:.01em;color:var(--hl);margin:0;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:7px 7px 0 var(--ink)}
+.big small{font-size:.32em;letter-spacing:.04em;margin-left:.25em;color:var(--hdc);font-weight:400;-webkit-text-stroke:2px var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hr{height:6px;background:var(--ink);width:64px;border:0;margin:1.2rem 0}
+
+/* ---------- Auftritt: Panels "poppen" ins Bild ---------- */
+.js .rv{opacity:0;transform:translateY(30px) scale(.9) rotate(-2deg);transition:opacity .35s,transform .55s cubic-bezier(.3,1.7,.4,1)}
+.js .rv.on{opacity:1;transform:none}
+.js .hd.rv.on{transform:rotate(-1.4deg)}
+.js .hd.rv:not(.on){transform:translateY(30px) scale(.9) rotate(-5deg)}
+
+/* ---------- Kästen, Kennzahlen ---------- */
+.card{background:var(--paper);border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink);border-radius:4px;padding:18px 20px;margin-top:18px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:14px;margin-top:18px}
+.kv>div{background:var(--paper);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:12px 14px;min-width:0;transition:transform .15s}
+.kv>div:nth-child(odd){transform:rotate(-.8deg)}.kv>div:nth-child(even){transform:rotate(.7deg)}
+.kv>div:hover{transform:rotate(0) scale(1.05) translateY(-3px);box-shadow:8px 8px 0 var(--ink)}
+.kv strong{display:block;font:400 clamp(1.9rem,6vw,2.7rem)/1 var(--head);letter-spacing:.03em;color:var(--hl)}
+.kv small{display:block;color:var(--mut);font-weight:700;line-height:1.25;margin-top:5px;font-size:.84rem}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:center}
+
+/* ---------- Bedienelemente ---------- */
+button,select{font:inherit}
+button{background:var(--btn,var(--yel));color:var(--btnfg,var(--ink));border:3px solid var(--ink);border-radius:6px;padding:.45em 1.1em;cursor:pointer;font:400 1.2rem var(--head);letter-spacing:.06em;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+button:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:6px 6px 0 var(--ink)}
+button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,[role=button]:focus-visible{outline:4px solid var(--blu);outline-offset:3px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.chip{background:#fff;color:var(--ink);padding:.3em .9em;font-size:1.05rem}
+.chip.on{background:var(--red);color:#fff}
+input[type=range]{width:100%;accent-color:var(--red);height:2rem}
+.link{background:none;color:var(--fg);text-decoration:underline;text-underline-offset:4px;padding:.2em 0;border:0;box-shadow:none;font:700 1rem var(--body);text-transform:none;letter-spacing:0}
+.link:hover{box-shadow:none;transform:none;color:var(--hl)}
+
+/* ---------- Diagramme ---------- */
+svg{display:block;max-width:100%}
+svg text{fill:var(--mut);font:700 15px var(--body)}
+svg text.val{fill:var(--fg);font:400 19px var(--head);letter-spacing:.05em}
+svg rect.bar,svg .bar{stroke:var(--ink);stroke-width:2.5px}
+.bar{transition:height .9s cubic-bezier(.3,1.5,.4,1),y .9s cubic-bezier(.3,1.5,.4,1);cursor:pointer}
+.route{width:100%;height:auto}
+.route .draw{stroke-dasharray:1;stroke-dashoffset:1}
+.route.on .draw{animation:draw 2.6s .2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* Reise-Leiste */
+.trip{margin-top:22px}
+.trip-ends{display:flex;justify-content:space-between;font:400 1.05rem var(--head);letter-spacing:.05em;text-transform:uppercase;color:var(--fg);margin-bottom:8px}
+.trip-track{position:relative;height:22px;border:3px solid var(--ink);background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.trip-track i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(135deg,var(--red) 0 8px,#ff5a5f 8px 16px);border-right:3px solid var(--ink);transition:width 2.2s cubic-bezier(.3,1.3,.3,1)}
+.trip-track b{position:absolute;top:-8px;bottom:-8px;width:5px;background:var(--ink)}
+
+/* ---------- Sprechblase / Erzählerkasten (allgemein) ---------- */
+.bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:.6em 1em;box-shadow:4px 4px 0 var(--ink)}
+
+/* ---------- HUD ---------- */
+#tip{position:fixed;pointer-events:none;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font:700 14px var(--body);padding:5px 10px;border-radius:8px;opacity:0;transition:opacity .15s;z-index:99;max-width:230px}
+#pg{position:fixed;top:max(0px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));right:max(22px,env(safe-area-inset-right,0px));display:flex;gap:4px;z-index:50;pointer-events:none}
+#pg i{flex:1;height:22px;padding-block:6px;background:#fff;background-clip:content-box;overflow:hidden;pointer-events:auto;cursor:pointer;border:0;position:relative}
+#pg i::before{content:"";position:absolute;inset:6px 0;border:2.5px solid var(--ink);pointer-events:none;z-index:2}
+#pg i::after{content:"";position:absolute;left:0;top:6px;bottom:6px;width:0;background:var(--red);transition:width .5s;z-index:1}
+#pg i.d::after{width:100%}
+#nx{position:fixed;right:max(22px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:60;width:46px;height:46px;padding:0;border-radius:50%;background:var(--yel);color:var(--ink);font-size:1.5rem;line-height:1}
+#nx.h{display:none}
+.odo{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:60;background:var(--yel);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font:400 1rem/1.1 var(--head);letter-spacing:.06em;padding:.3em .7em;transform:rotate(-1.5deg);display:flex;gap:.7em;align-items:center}
+.odo small{font:400 .8rem var(--head);background:var(--ink);color:var(--yel);padding:.1em .45em;letter-spacing:.08em}
+.odo-line{position:fixed;top:0;right:0;bottom:0;width:14px;z-index:55;background:#fff;border-left:3px solid var(--ink)}
+.odo-line i{display:block;width:100%;background:repeating-linear-gradient(135deg,var(--red) 0 6px,#ff6a6f 6px 12px)}
+
+/* ---------- Lautmalerei ---------- */
+.sfx{position:fixed;z-index:200;pointer-events:none;font:400 2.2rem/1 var(--head);letter-spacing:.04em;text-transform:uppercase;color:var(--yel);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink);animation:sfx .9s cubic-bezier(.2,1.5,.4,1) forwards;transform:translate(-50%,-50%)}
+.sfx::before{content:"";position:absolute;inset:-34px -40px;z-index:-1;background:var(--red);clip-path:polygon(50% 0,60% 22%,84% 8%,78% 33%,100% 36%,82% 54%,98% 78%,72% 72%,66% 100%,50% 80%,34% 100%,28% 72%,2% 78%,18% 54%,0 36%,22% 33%,16% 8%,40% 22%);filter:drop-shadow(3px 3px 0 var(--ink))}
+@keyframes sfx{0%{transform:translate(-50%,-50%) scale(.2) rotate(-18deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.25) rotate(6deg);opacity:1}70%{transform:translate(-50%,-60%) scale(1) rotate(-3deg);opacity:1}100%{transform:translate(-50%,-90%) scale(.9) rotate(0);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv,.js .hd.rv:not(.on){transition:none;transform:none}
+  .route .draw{stroke-dashoffset:0;animation:none!important}
+  .trip-track i,.bar{transition:none}
+  .sfx{animation-duration:.01s}
+}
