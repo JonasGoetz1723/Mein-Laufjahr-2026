@@ -10,7 +10,7 @@ Die Seite ist eine Single-Page-Anwendung mit Svelte 5 und Vite. Sie ist komplett
 
 ## Worum es geht
 
-Mein Online-Leben 2026 besteht zu großen Teilen aus Bewegung: Jeder Lauf landet bei Strava, jeder Schritt in Apple Health. „Mein Laufjahr 2026“ erzählt dieses Jahr als scrollbare Geschichte mit 20 Screens: vom ersten Lauf am 3. Januar über die Pause im Februar und den 21-km-Lauf im September bis zum 100. Lauf im Dezember.
+Mein Laufjahr 2026 besteht zu großen Teilen aus Bewegung: Jeder Lauf landet bei Strava, jeder Schritt in Apple Health. „Mein Laufjahr 2026“ erzählt dieses Jahr als scrollbare Geschichte mit 20 Screens: vom ersten Lauf am 3. Januar über die Pause im Februar und den 21-km-Lauf im September bis zum 100. Lauf im Dezember.
 
 Die Geschichte folgt einer Heldenreise: Ruf des Abenteuers, Weigerung, Rückkehr, Training, Feuerprobe, entscheidende Prüfung, langer Weg zurück, Comeback. Jedes Kapitel hat eine eigene Aussage, die sich aus den Daten ableiten lässt, zum Beispiel: *Fortschritt ist keine Gerade.*
 
