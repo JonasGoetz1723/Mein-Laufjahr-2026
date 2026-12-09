@@ -1,0 +1,123 @@
+/* Mein Laufjahr 2026 · V5 · Wrapped
+   Clean und modern, zwischen On und Nike: viel Fläche, große Zahlen in kondensierter Grotesk, ruhige Karten.
+   Die Farben folgen den Schuhen des Jahres: Adidas schwarz-weiß · Nike neongelb · Nike pink · Nike weiß. */
+:root{
+  --head:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Inter",system-ui,sans-serif;
+  --ink:#0B0B0B;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{margin:0;background:#0B0B0B;color:#F4F4F1;font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* ---------- Farbwelten je Schuh-Phase ---------- */
+.th-a1{--bg:#F4F4F1;--fg:#0B0B0B;--mut:#6b6b66;--acc:#0B0B0B;--hl:#0B0B0B;--card:#fff;--line:rgba(11,11,11,.14);--btn:#0B0B0B;--btnfg:#fff;--glow:rgba(11,11,11,.06)}
+.th-a2{--bg:#0B0B0B;--fg:#F4F4F1;--mut:#9a9a95;--acc:#fff;--hl:#fff;--card:#1a1a1a;--line:rgba(255,255,255,.16);--btn:#fff;--btnfg:#0B0B0B;--glow:rgba(255,255,255,.07)}
+.th-v1{--bg:#D7FF1F;--fg:#0B0B0B;--mut:#3d4a00;--acc:#0B0B0B;--hl:#0B0B0B;--card:rgba(255,255,255,.6);--line:rgba(11,11,11,.2);--btn:#0B0B0B;--btnfg:#D7FF1F;--glow:rgba(255,90,46,.35)}
+.th-v2{--bg:#0B0B0B;--fg:#fff;--mut:#a9b27d;--acc:#D7FF1F;--hl:#D7FF1F;--card:#171a0d;--line:rgba(215,255,31,.22);--btn:#D7FF1F;--btnfg:#0B0B0B;--glow:rgba(215,255,31,.14)}
+.th-p1{--bg:#FF3D81;--fg:#0B0B0B;--mut:#5a0c2a;--acc:#0B0B0B;--hl:#fff;--card:rgba(255,255,255,.3);--line:rgba(11,11,11,.22);--btn:#0B0B0B;--btnfg:#fff;--glow:rgba(255,255,255,.25)}
+.th-p2{--bg:#1b0912;--fg:#FFE9F1;--mut:#c58aa3;--acc:#FF3D81;--hl:#FF5C96;--card:#2a1019;--line:rgba(255,61,129,.28);--btn:#FF3D81;--btnfg:#0B0B0B;--glow:rgba(255,61,129,.25)}
+.th-p3{--bg:#FFE3EC;--fg:#1b0912;--mut:#7a4a5d;--acc:#E81F68;--hl:#E81F68;--card:#fff;--line:rgba(232,31,104,.22);--btn:#1b0912;--btnfg:#fff;--glow:rgba(232,31,104,.14)}
+.th-w1{--bg:#F6F3EC;--fg:#1C1530;--mut:#6f6a7d;--acc:#3B2A6B;--hl:#3B2A6B;--card:#fff;--line:rgba(28,21,48,.14);--btn:#3B2A6B;--btnfg:#fff;--glow:rgba(247,196,140,.5)}
+.th-w2{--bg:#3B2A6B;--fg:#F6F3EC;--mut:#c6bde0;--acc:#F7C48C;--hl:#F7C48C;--card:rgba(255,255,255,.1);--line:rgba(255,255,255,.22);--btn:#F7C48C;--btnfg:#1C1530;--glow:rgba(247,196,140,.22)}
+[class*="th-"]{--strava:var(--hl)}
+
+/* ---------- Seite ---------- */
+.scr{position:relative;overflow:hidden;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;
+  padding-block:15vh 10vh;background:var(--bg);color:var(--fg);transition:background .4s;
+  padding-left:max(26px,env(safe-area-inset-left,0px),calc((100vw - 900px)/2));
+  padding-right:max(30px,env(safe-area-inset-right,0px),calc((100vw - 900px)/2))}
+/* weiches Licht in der Ecke, wie bei den Wrapped-Karten */
+.scr::before{content:"";position:absolute;width:90vmax;height:90vmax;right:-45vmax;top:-55vmax;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none;z-index:0}
+.scr>*{position:relative;z-index:1;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:1.6rem}
+.k{display:inline-flex;align-items:center;gap:.6em;font:600 .74rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--fg)}
+.k::before{content:"";width:.8em;height:.8em;border-radius:50%;background:var(--hl);flex:none}
+.sn{font:500 .74rem var(--body);letter-spacing:.12em;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mono{font-family:var(--body);letter-spacing:.04em}
+.hd{font:800 clamp(3.2rem,13.5vw,9.4rem)/.94 var(--head);letter-spacing:-.005em;text-transform:uppercase;margin:0 0 .35em;text-wrap:balance;color:var(--fg)}
+.hd.m{font-size:clamp(2.5rem,9vw,5.4rem)}
+.sub{font:500 clamp(1.1rem,2.6vw,1.4rem)/1.4 var(--body);max-width:36ch;margin:.5em 0 1.3em;color:var(--fg)}
+p{max-width:62ch;margin:.7em 0}
+.mut{color:var(--mut)}
+.note{font-size:.84rem;color:var(--mut);max-width:64ch;line-height:1.5}
+b,strong{font-weight:700}
+.hl{color:var(--hl)}
+.big{font:800 clamp(4rem,19vw,11.5rem)/.82 var(--head);letter-spacing:-.01em;color:var(--hl);margin:0 0 .16em;text-transform:uppercase}
+.big+p,.big+.sub{margin-top:1.1rem}
+.big small{font-size:.28em;letter-spacing:.02em;margin-left:.3em;color:var(--fg);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hr{height:2px;background:var(--line);width:100%;max-width:120px;border:0;margin:2rem 0}
+
+/* ---------- Auftritt ---------- */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.js .rv.on{opacity:1;transform:none}
+
+/* ---------- Karten ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px 24px;margin-top:18px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:12px;margin-top:18px}
+.kv>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px 17px;min-width:0;transition:transform .3s var(--ease)}
+.kv>div:hover{transform:translateY(-4px)}
+.kv strong{display:block;font:800 clamp(1.9rem,6vw,2.7rem)/1 var(--head);letter-spacing:.005em;color:var(--hl);text-transform:uppercase}
+.kv small{display:block;color:var(--mut);line-height:1.3;margin-top:6px;font-size:.82rem}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:center}
+
+/* ---------- Bedienelemente ---------- */
+button,select{font:inherit}
+button{background:var(--btn);color:var(--btnfg);border:0;border-radius:999px;padding:.72em 1.5em;cursor:pointer;font:600 .95rem var(--body);letter-spacing:.01em;transition:transform .2s var(--ease),opacity .2s}
+button:hover{transform:scale(1.04)}
+button:active{transform:scale(.96)}
+button:focus-visible,select:focus-visible,input:focus-visible,[role=button]:focus-visible{outline:3px solid var(--hl);outline-offset:3px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.chip{background:transparent;color:var(--fg);border:1.5px solid var(--line);padding:.5em 1.1em;font-size:.9rem}
+.chip:hover{border-color:var(--fg)}
+.chip.on{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
+input[type=range]{width:100%;accent-color:var(--hl);height:2rem}
+.link{background:none;color:var(--fg);text-decoration:underline;text-underline-offset:4px;padding:.2em 0;border-radius:0;font:500 .95rem var(--body)}
+.link:hover{transform:none;color:var(--hl)}
+
+/* ---------- Diagramme ---------- */
+svg{display:block;max-width:100%}
+svg text{fill:var(--mut);font:500 13px var(--body)}
+svg text.val{fill:var(--fg);font:700 18px var(--head);letter-spacing:.03em}
+.bar{transition:height .9s var(--ease),y .9s var(--ease);cursor:pointer}
+.route{width:100%;height:auto}
+.route .draw{stroke-dasharray:1;stroke-dashoffset:1}
+.route.on .draw{animation:draw 2.6s .2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.trip{margin-top:22px}
+.trip-ends{display:flex;justify-content:space-between;font:700 1.05rem var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--fg);margin-bottom:8px}
+.trip-track{position:relative;height:10px;border-radius:99px;background:var(--line)}
+.trip-track i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--hl);transition:width 2.2s var(--ease)}
+.trip-track b{position:absolute;top:-6px;bottom:-6px;width:3px;border-radius:2px;background:var(--fg)}
+
+/* ---------- HUD ---------- */
+#tip{position:fixed;pointer-events:none;background:#0B0B0B;color:#fff;font:500 13px var(--body);padding:6px 11px;border-radius:12px;opacity:0;transition:opacity .15s;z-index:99;max-width:230px}
+#pg{position:fixed;top:max(10px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));right:max(26px,env(safe-area-inset-right,0px));display:flex;gap:4px;z-index:50;pointer-events:none}
+#pg i{flex:1;height:16px;padding-block:6px;background:rgba(128,128,128,.4);background-clip:content-box;overflow:hidden;pointer-events:auto;cursor:pointer;border-radius:99px;position:relative}
+#pg i::after{content:"";position:absolute;left:0;top:6px;bottom:6px;width:0;background:var(--pf,#fff);border-radius:99px;transition:width .5s var(--ease),background .4s}
+#pg i.d::after{width:100%}
+#nx{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:60;width:46px;height:46px;padding:0;font-size:1.3rem;line-height:1;background:#fff;color:#0B0B0B;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#nx.h{display:none}
+.odo{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:60;background:rgba(11,11,11,.88);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:700 1.05rem/1 var(--head);letter-spacing:.06em;padding:.55em .5em .55em 1em;border-radius:999px;display:flex;gap:.8em;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.odo small{font:600 .68rem var(--body);background:#fff;color:#0B0B0B;padding:.35em .7em;border-radius:99px;letter-spacing:.08em}
+.odo-line{position:fixed;top:0;right:0;bottom:0;width:5px;z-index:55;background:rgba(128,128,128,.3)}
+.odo-line i{display:block;width:100%;background:var(--pf,#fff);transition:background .4s}
+
+/* ---------- Konfetti beim Klick ---------- */
+.pop{position:fixed;z-index:200;pointer-events:none;width:0;height:0}
+.pop i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;animation:pop .8s var(--ease) forwards;background:var(--c)}
+.pop i:nth-child(odd){border-radius:3px;width:12px;height:5px}
+.pop::after{content:"";position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;border:2px solid var(--c);animation:ring .7s var(--ease) forwards}
+@keyframes pop{from{transform:translate(0,0) scale(1) rotate(0)}to{transform:translate(var(--x),var(--y)) scale(.2) rotate(240deg);opacity:0}}
+@keyframes ring{to{transform:scale(7);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{transition:none;transform:none}
+  .route .draw{stroke-dashoffset:0;animation:none!important}
+  .trip-track i,.bar{transition:none}
+  .pop *,.pop::after{animation-duration:.01s}
+}
