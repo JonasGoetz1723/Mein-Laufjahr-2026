@@ -22,9 +22,11 @@
   // Die Route ist gekürzt (erster/letzter Punkt fehlen): Strecke und Zeit auf 0 bis Gesamtwert skalieren
   const d0 = Q.d[0], d1 = Q.d[N - 1], t0 = Q.t[0], t1 = Q.t[N - 1];
   const km = $derived(((at(Q.d, i) - d0) / Math.max(d1 - d0, 1)) * r.km);
-  const secs = $derived(((at(Q.t, i) - t0) / Math.max(t1 - t0, 1)) * (r.mv ? r.mv * 60 : t1 - t0));
-  const vv = $derived(at(Q.v, i));
-  const pc = $derived(vv > 5 ? 1000 / (vv / 10) / 60 : null);
+  // Die Zeitstempel der gekuerzten Route sind unzuverlaessig (springen abschnittsweise).
+  // Deshalb: Zeit laeuft proportional zur Strecke, am Ende genau die echte Bewegungszeit.
+  const total = r.mv ? r.mv * 60 : t1 - t0;
+  const secs = $derived((km / r.km) * total);
+  const pc = total / 60 / r.km;  // Durchschnittspace des ganzen Laufs in min/km
   const pct = $derived(i / (N - 1));
 
   function play() {
@@ -52,7 +54,7 @@
     <div class="read">
       <div><strong>{de(km, 2)}</strong><small>km</small></div>
       <div><strong>{hmmss(secs / 60)}</strong><small>Zeit</small></div>
-      <div><strong>{pc ? fp(pc) : '–'}</strong><small>min/km</small></div>
+      <div><strong>{fp(pc)}</strong><small>Ø min/km</small></div>
       <div><strong>{Math.round(at(Q.e, i))}</strong><small>m ü. NN</small></div>
     </div>
     <svg class="prof" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true">
